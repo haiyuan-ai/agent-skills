@@ -38,7 +38,7 @@ python3 mermaid-to-png/scripts/convert.py <input-file> --style fresh-business --
 - `--style <name>`: apply one built-in theme
 - `--format png|svg`: choose raster or vector output
 - `--width <px>`: image width, default `1200`
-- `--replace`: emit `<input>_converted.md` with Mermaid blocks replaced by image links
+- `--replace`: emit `{output-dir}/{input-basename}_converted.md` with Mermaid blocks replaced by image links
 - `--output-dir <dir>`: store generated assets in a specific directory
 - `--chart-type auto|flowchart|sequence|gantt|class|state`: override type detection only if auto-detection is wrong
 - `--allow-npx`: allow a dynamic `npx` fallback only when local `mmdc` is unavailable
