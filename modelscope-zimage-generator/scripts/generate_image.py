@@ -15,13 +15,6 @@ from io import BytesIO
 
 from PIL import Image
 
-# Check if we can use getpass for secure input
-try:
-    from getpass import getpass
-    HAS_GETPASS = True
-except ImportError:
-    HAS_GETPASS = False
-
 # Configuration
 BASE_URL = 'https://api-inference.modelscope.cn/'
 REQUEST_TIMEOUT = 30
@@ -39,28 +32,8 @@ def get_config_path() -> Path:
 
     return config_dir / 'config.json'
 
-def save_api_key(api_key: str, config_path: Path) -> None:
-    """Save API key to config file with restricted permissions"""
-    try:
-        # Create config directory if it doesn't exist
-        config_path.parent.mkdir(parents=True, exist_ok=True)
-
-        # Write config file
-        with open(config_path, 'w') as f:
-            json.dump({"api_key": api_key}, f)
-
-        # Set restrictive permissions on Unix-like systems
-        try:
-            os.chmod(config_path, 0o600)
-        except OSError:
-            pass  # Ignore permission setting failures on some systems
-
-        print(f"API key saved to: {config_path}")
-    except Exception as e:
-        print(f"Warning: Could not save API key to config file: {e}")
-
 def get_api_key() -> str:
-    """Get API key from config file, environment variable, or interactive input"""
+    """Get API key from environment variable or config file; fail fast if missing"""
     # Environment variable should override local config for CI and one-off runs.
     api_key = os.environ.get('MODELSCOPE_API_KEY')
     if api_key:
@@ -77,41 +50,13 @@ def get_api_key() -> str:
         except (json.JSONDecodeError, KeyError) as e:
             print(f"Warning: Failed to read config file: {e}")
 
-    # Interactive prompt for API key
-    print("ModelScope API key not found.")
-    print(f"Get your API key from: https://modelscope.cn/my/myaccesstoken")
-    print()
-
-    # Try to use secure input, fallback to regular input
-    if HAS_GETPASS:
-        try:
-            api_key = getpass("Enter your Model ModelScope API key (input will be hidden): ")
-        except EOFError:
-            # Non-interactive environment
-            print()
-            print("Error: No API key found.")
-            print(f"\nPlease set your API key:")
-            print(f"1. Create config file at: {config_path}")
-            print(f"2. Or set environment variable: MODELSCOPE_API_KEY")
-            sys.exit(1)
-    else:
-        api_key = input("Enter your Model ModelScope API key: ")
-
-    # Validate API key format (Model ModelScope API keys start with 'ms-')
-    if not api_key or not api_key.startswith('ms-'):
-        print("Warning: API key format looks incorrect (should start with 'ms-')")
-        confirm = input("Continue anyway? (y/N): ").strip().lower()
-        if confirm != 'y':
-            print("Cancelled.")
-            sys.exit(1)
-
-    # Ask to save API key
-    print()
-    save_option = input("Save API key to config file for future use? (Y/n): ").strip().lower()
-    if save_option in ('', 'y', 'yes'):
-        save_api_key(api_key, config_path)
-
-    return api_key
+    # Non-interactive: fail fast with clear instructions
+    print("Error: ModelScope API key not found.")
+    print("Set it via either method:")
+    print(f"  1. Environment variable: export MODELSCOPE_API_KEY=\"ms-your-key\"")
+    print(f"  2. Config file: {config_path}")
+    print("Get your API key from: https://modelscope.cn/my/myaccesstoken")
+    sys.exit(1)
 
 def generate_image(
     prompt: str,
@@ -121,7 +66,7 @@ def generate_image(
     api_key: Optional[str] = None
 ) -> str:
     """
-    Generate an image using Model ModelScope API
+    Generate an image using ModelScope API
 
     Args:
         prompt: Text prompt for image generation
@@ -196,7 +141,11 @@ def generate_image(
         print(f"Status: {status}")
 
         if status == "SUCCEED":
-            image_url = data["output_images"][0]
+            output_images = data.get("output_images") or []
+            if not output_images:
+                print("Error: task succeeded but no output image returned.")
+                sys.exit(1)
+            image_url = output_images[0]
             print(f"Downloading from: {image_url}")
 
             try:
