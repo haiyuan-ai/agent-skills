@@ -63,10 +63,10 @@ class TavilyClient:
             self.session = aiohttp.ClientSession()
 
         headers = {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.api_key}",
         }
         payload = {
-            "api_key": self.api_key,
             "query": query,
             "max_results": min(num_results, 20),  # Tavily 最大 20
             "search_depth": search_depth,
