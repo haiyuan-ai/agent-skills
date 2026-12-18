@@ -32,7 +32,7 @@ def get_embedding(
     Returns:
         浮点数列表（3072维），失败返回 None
     """
-    url = f"{API_BASE}/models/{model}:embedContent?key={api_key}"
+    url = f"{API_BASE}/models/{model}:embedContent"
     payload = {
         "content": {
             "parts": [{"text": text}]
@@ -43,7 +43,7 @@ def get_embedding(
         req = urllib.request.Request(
             url,
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=10) as resp:
