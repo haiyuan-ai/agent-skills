@@ -199,11 +199,10 @@ Avoid:
 ## Resources
 
 Use references selectively:
-- `references/official-detector-landscape.md` - Official product positioning and limits of major AI detectors
+- `references/style-signals.md` - Merged style-signal checklist (structural, language, punctuation, 2025-2026 model signatures, rewrite strategies)
+- `references/official-detector-landscape.md` - Official product positioning and limits of major AI detectors, incl. 2026 updates and Zhuque
 - `references/research-limitations.md` - Research consensus on detector limits and false positives
 - `references/platform-heuristics.md` - Practical but weak platform-specific heuristics
-- `references/wikipedia-ai-features.md` - Legacy style-signal checklist
-- `references/zhuque-detection.md` - Legacy Zhuque-oriented heuristics, use cautiously
 
 ## Output Principles
 
