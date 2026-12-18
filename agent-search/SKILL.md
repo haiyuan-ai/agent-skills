@@ -7,7 +7,8 @@ description: |
 
   Skip: local ops, explicit other search tool, general knowledge.
 
-version: 0.7.0
+version: 0.7.1
+last_reviewed: 2026-12-18
 author: Haiyuan AI
 ---
 

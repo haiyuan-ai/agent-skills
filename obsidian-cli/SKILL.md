@@ -4,6 +4,8 @@ description: |
   Operate an Obsidian vault via the official CLI for note, search, task, and metadata workflows.
   Use for Obsidian notes, wikilinks, daily notes, templates, and `obsidian ` commands.
   Not for plugins, MCP servers, or other note apps.
+version: 1.0.0
+last_reviewed: 2026-12-18
 ---
 
 # Obsidian CLI Skill

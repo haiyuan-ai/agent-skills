@@ -4,6 +4,8 @@ description: |
   Generate images with ModelScope Z-Image models.
   Use for image generation, artwork, cover images, and LoRA-based variants.
   Supports async polling.
+version: 1.0.0
+last_reviewed: 2026-12-18
 ---
 
 # ModelScope Z-Image Generator Skill

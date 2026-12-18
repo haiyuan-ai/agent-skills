@@ -4,11 +4,15 @@ description: >
   Convert between Markdown, Word (.docx), HTML, and PDF via pandoc with CJK support.
   Trigger on: "转成/生成 PDF/Word/HTML", "导出为", "convert to", "export as",
   pandoc mentions, or any format conversion involving md/docx/html/pdf.
+version: 1.0.0
+last_reviewed: 2026-12-18
 ---
 
 # Pandoc Document Converter
 
 Convert between Markdown, Word (.docx), HTML, and PDF with proper CJK support out of the box.
+
+Determine this `SKILL.md` directory as `{baseDir}`; all script and reference paths below are relative to it.
 
 ## Supported Conversions
 
@@ -57,7 +61,7 @@ Then layer on options based on the target format.
 
 **Recommended: use the conversion script** (includes CJK monospace font, 11pt, optimized margins):
 ```bash
-bash ~/.agents/skills/pandoc-converter/scripts/convert-to-pdf.sh input.md
+bash {baseDir}/scripts/convert-to-pdf.sh input.md
 ```
 
 **Manual setup**:
@@ -84,14 +88,14 @@ pandoc input.md -o output.pdf \
 **Recommended workflow**:
 ```bash
 # 1. Fix ASCII art alignment (if needed)
-python3 ~/.agents/skills/pandoc-converter/scripts/fix-ascii-art.py input.md --check
+python3 {baseDir}/scripts/fix-ascii-art.py input.md --check
 
 # 2. Fix if issues found
-python3 ~/.agents/skills/pandoc-converter/scripts/fix-ascii-art.py input.md
+python3 {baseDir}/scripts/fix-ascii-art.py input.md
 
 # 3. Convert with reference.docx
 pandoc input.md -o output.docx \
-  --reference-doc=~/.agents/skills/pandoc-converter/references/reference.docx
+  --reference-doc={baseDir}/references/reference.docx
 ```
 
 Built-in `reference.docx` includes:
@@ -179,7 +183,7 @@ The following features are documented in separate reference files:
 - **Citations not rendering**: Ensure `--citeproc` is included
 - **Math not rendering in HTML**: Add `--mathjax` or `--katex`
 - **ASCII art misaligned in Word/PDF**: 
-  - Run `python3 ~/.agents/skills/pandoc-converter/scripts/fix-ascii-art.py input.md`
+  - Run `python3 {baseDir}/scripts/fix-ascii-art.py input.md`
   - Use `convert-to-pdf.sh` which enforces monospace font
 - **Code block background shows trailing spaces**: reference.docx has no shading on Source Code style
 

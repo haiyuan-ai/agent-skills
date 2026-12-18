@@ -1,6 +1,8 @@
 ---
 name: mermaid-to-png
 description: Convert Mermaid code blocks in Markdown to styled PNG or SVG images. Use for Mermaid export, image replacement, or visual polish. Supports `dark-tech`, `fresh-business`, `hand-drawn`, and `gradient-modern`.
+version: 1.0.0
+last_reviewed: 2026-12-18
 ---
 
 # mermaid-to-png
